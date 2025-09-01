@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analisa Market Crypto - ZAIN.NET</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial"></script>
+</head>
+<body>
+  <header>
+    <h1>?? Analisa Market Crypto</h1>
+    <p class="brand">CREATE BY ZAIN.NET | WA 085231176586</p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <label>Timeframe:
+        <select id="timeframe">
+          <option value="15m">15m</option>
+          <option value="1h">1h</option>
+          <option value="4h" selected>4h</option>
+          <option value="1d">1D</option>
+        </select>
+      </label>
+
+      <label>Modal (USDT):
+        <input type="number" id="modal" value="1000">
+      </label>
+
+      <label>Risk (%):
+        <input type="number" id="risk" value="1" step="0.1">
+      </label>
+
+      <label>Top N USDT:
+        <input type="number" id="topN" value="50">
+      </label>
+
+      <button id="scanBtn">?? Mulai Scan</button>
+      <button id="stopBtn">? Stop</button>
+    </section>
+
+    <section class="results">
+      <h2>Hasil Analisa</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Pair</th>
+            <th>Harga</th>
+            <th>Signal</th>
+            <th>SL</th>
+            <th>TP</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody id="results"></tbody>
+      </table>
+    </section>
+
+    <section class="chart-section">
+      <h2>Chart</h2>
+      <canvas id="chart"></canvas>
+    </section>
+
+    <section class="history">
+      <h2>History</h2>
+      <button id="clearHistory">Hapus</button>
+      <button id="downloadHistory">Download JSON</button>
+      <ul id="historyList"></ul>
+    </section>
+
+    <section class="logs">
+      <h2>Logs</h2>
+      <pre id="logs"></pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
